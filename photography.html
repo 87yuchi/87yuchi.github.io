@@ -9,12 +9,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: #f7f6f2;
-      --bg-card: #ffffff;
-      --text-main: #2c2b29;
-      --text-muted: #78756e;
-      --border-line: #e5e2d9;
-      --accent-brown: #8c6239;
+      --bg-page: #f7f6f2;        /* 大背景色：暖米白／亞麻白 */
+      --bg-card: #ffffff;        /* 卡片與導覽列底色：純白 */
+      --text-main: #2c2b29;      /* 主標題與內文：暖炭黑 */
+      --text-muted: #78756e;     /* 副標題：暖灰 */
+      --border-line: #e5e2d9;    /* 雜誌感 1px 淺暖灰細線 */
+      --accent-green: #3a5a40;   /* 統一強調色：森林綠 */
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -37,7 +37,7 @@
     .nav-menu { display: flex; list-style: none; gap: 40px; height: 100%; }
     .nav-item { height: 100%; display: flex; align-items: center; }
     .nav-link { position: relative; height: 100%; display: flex; align-items: center; gap: 6px; text-decoration: none; color: var(--text-main); font-size: 0.95rem; font-weight: 500; }
-    .nav-link::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background-color: var(--accent-brown); transform: scaleX(0); transition: transform 0.25s ease; }
+    .nav-link::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background-color: var(--accent-green); transform: scaleX(0); transition: transform 0.25s ease; }
     .nav-item:hover .nav-link::after { transform: scaleX(1); }
     .toggle-icon { font-style: normal; font-weight: 400; font-size: 1.05rem; width: 14px; text-align: center; }
     .toggle-icon::before { content: "+"; }
@@ -50,7 +50,8 @@
     }
     .nav-item:hover .mega-menu { opacity: 1; visibility: visible; transform: translateY(0); }
     .mega-inner { max-width: 1240px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: end; }
-    .mega-top-link { display: inline-flex; align-items: center; gap: 12px; font-size: 1.1rem; font-weight: 600; color: var(--text-main); text-decoration: none; padding-bottom: 8px; }
+    .mega-top-link { display: inline-flex; align-items: center; gap: 12px; font-size: 1.1rem; font-weight: 600; color: var(--text-main); text-decoration: none; padding-bottom: 8px; transition: color 0.2s; }
+    .mega-top-link:hover { color: var(--accent-green); }
     .mega-cards { display: grid; grid-template-columns: repeat(3, minmax(160px, 210px)); gap: 28px; }
     .mega-card { text-decoration: none; color: var(--text-main); display: block; }
     .mega-thumb { width: 100%; aspect-ratio: 1 / 1; border-radius: 4px; overflow: hidden; margin-bottom: 12px; background: var(--bg-page); border: 1px solid var(--border-line); }
@@ -59,7 +60,7 @@
     .mega-card-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; }
     .mega-card-sub { font-size: 0.78rem; color: var(--text-muted); }
 
-    /* 標題與焦糖棕膠囊篩選器 */
+    /* 標題與森林綠膠囊篩選器 */
     .page-header { max-width: 1240px; margin: 56px auto 36px; padding: 0 32px; }
     .page-header h1 { font-size: 1.9rem; font-weight: 600; letter-spacing: 1px; margin-bottom: 24px; }
     .filter-group { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -75,10 +76,10 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .filter-btn:hover { border-color: var(--accent-brown); color: var(--accent-brown); }
+    .filter-btn:hover { border-color: var(--accent-green); color: var(--accent-green); }
     .filter-btn.active {
-      background-color: var(--accent-brown);
-      border-color: var(--accent-brown);
+      background-color: var(--accent-green);
+      border-color: var(--accent-green);
       color: #ffffff;
     }
 
