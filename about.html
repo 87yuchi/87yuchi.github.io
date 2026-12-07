@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>關於我 | CHIYU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f7f6f2;
+      --bg-card: #ffffff;
+      --text-main: #2c2b29;
+      --text-muted: #78756e;
+      --border-line: #e5e2d9;
+      --accent-green: #3a5a40;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 頂部導覽列 */
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-line);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container { max-width: 1240px; margin: 0 auto; padding: 0 32px; height: 80px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 1.35rem; font-weight: 700; letter-spacing: 2.5px; text-decoration: none; color: var(--text-main); }
+    .nav-menu { display: flex; list-style: none; gap: 40px; height: 100%; }
+    .nav-item { height: 100%; display: flex; align-items: center; }
+    .nav-link { position: relative; height: 100%; display: flex; align-items: center; gap: 6px; text-decoration: none; color: var(--text-main); font-size: 0.95rem; font-weight: 500; }
+    .nav-link::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background-color: var(--accent-green); transform: scaleX(0); transition: transform 0.25s ease; }
+    .nav-item:hover .nav-link::after { transform: scaleX(1); }
+    .toggle-icon { font-style: normal; font-weight: 400; font-size: 1.05rem; width: 14px; text-align: center; }
+    .toggle-icon::before { content: "+"; }
+    .nav-item:hover .toggle-icon::before { content: "−"; }
+
+    .mega-menu {
+      position: absolute; top: 80px; left: 0; width: 100%; background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-line); box-shadow: 0 16px 36px rgba(44, 43, 41, 0.05);
+      padding: 40px 0 48px; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: all 0.25s ease;
+    }
+    .nav-item:hover .mega-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .mega-inner { max-width: 1240px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: end; }
+    .mega-top-link { display: inline-flex; align-items: center; gap: 12px; font-size: 1.1rem; font-weight: 600; color: var(--text-main); text-decoration: none; padding-bottom: 8px; }
+    .mega-cards { display: grid; grid-template-columns: repeat(3, minmax(160px, 210px)); gap: 28px; }
+    .mega-card { text-decoration: none; color: var(--text-main); display: block; }
+    .mega-thumb { width: 100%; aspect-ratio: 1 / 1; border-radius: 4px; overflow: hidden; margin-bottom: 12px; background: var(--bg-page); border: 1px solid var(--border-line); }
+    .mega-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .mega-card:hover .mega-thumb img { transform: scale(1.04); }
+    .mega-card-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; }
+    .mega-card-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* 關於我主體區塊 */
+    .about-container {
+      max-width: 1040px;
+      margin: 72px auto 96px;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .about-container { grid-template-columns: 1fr; gap: 40px; }
+    }
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+    }
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .about-content h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .about-subtitle {
+      font-size: 0.95rem;
+      color: var(--accent-green);
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+    }
+    .about-bio p {
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+    .about-section {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-line);
+    }
+    .about-section h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+    .about-list {
+      list-style: none;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .about-list li {
+      margin-bottom: 8px;
+    }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .contact-btn {
+      display: inline-block;
+      padding: 9px 24px;
+      border: 1px solid var(--accent-green);
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--accent-green);
+      transition: all 0.2s;
+    }
+    .contact-btn:hover {
+      background: var(--accent-green);
+      color: #ffffff;
+    }
+
+    footer { text-align: center; padding: 40px 24px; border-top: 1px solid var(--border-line); color: var(--text-muted); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">CHIYU</a>
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="hiking.html" class="nav-link">戶外日記 <i class="toggle-icon"></i></a>
+          <div class="mega-menu">
+            <div class="mega-inner">
+              <a href="hiking.html" class="mega-top-link">戶外日記 TOP <span>→</span></a>
+              <div class="mega-cards">
+                <a href="hiking.html?cat=hiking" class="mega-card">
+                  <div class="mega-thumb"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="登山"></div>
+                  <div class="mega-card-title">登山⛰️</div>
+                  <div class="mega-card-sub">Mountaineering & Hiking</div>
+                </a>
+                <a href="hiking.html?cat=river-tracing" class="mega-card">
+                  <div class="mega-thumb"><img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=600&q=80" alt="溯溪"></div>
+                  <div class="mega-card-title">溯溪🏞️</div>
+                  <div class="mega-card-sub">River Tracing</div>
+                </a>
+                <a href="hiking.html?cat=climbing" class="mega-card">
+                  <div class="mega-thumb"><img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=600&q=80" alt="攀岩"></div>
+                  <div class="mega-card-title">攀岩🧗</div>
+                  <div class="mega-card-sub">Rock Climbing</div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="photography.html" class="nav-link">攝影作品 <i class="toggle-icon"></i></a>
+          <div class="mega-menu">
+            <div class="mega-inner">
+              <a href="photography.html" class="mega-top-link">攝影作品 TOP <span>→</span></a>
+              <div class="mega-cards">
+                <a href="photography.html?cat=portrait" class="mega-card">
+                  <div class="mega-thumb"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="個人寫真"></div>
+                  <div class="mega-card-title">個人寫真</div>
+                  <div class="mega-card-sub">Portrait Photography</div>
+                </a>
+                <a href="photography.html?cat=event" class="mega-card">
+                  <div class="mega-thumb"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="活動紀錄"></div>
+                  <div class="mega-card-title">活動紀錄</div>
+                  <div class="mega-card-sub">Event Documentary</div>
+                </a>
+                <a href="photography.html?cat=stage" class="mega-card">
+                  <div class="mega-thumb"><img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=600&q=80" alt="舞台攝影"></div>
+                  <div class="mega-card-title">舞台攝影</div>
+                  <div class="mega-card-sub">Stage & Performance</div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="about.html" class="nav-link">關於我</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="about-container">
+    <!-- 左側個人形象照 -->
+    <div class="about-photo">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85" alt="CHIYU">
+    </div>
+
+    <!-- 右側文字介紹 -->
+    <div class="about-content">
+      <h1>CHIYU / 周昱圻</h1>
+      <div class="about-subtitle">Photographer & Outdoor Explorer · Taipei, Taiwan</div>
+
+      <div class="about-bio">
+        <p>你好，我是昱圻。平時穿梭在台北的攝影棚、展演舞台與台灣的三千公尺高山之間，習慣用相機記錄下光線流動與人與人之間最真實的瞬間。</p>
+        <p>這個網站收錄了我的兩大生活軌跡：一邊是走進百岳、溪谷與岩場的「戶外日記」，另一邊則是專注於平面人像、活動紀實與舞台演出的「攝影作品」。</p>
+      </div>
+
+      <div class="about-section">
+        <h2>拍攝領域與經歷</h2>
+        <ul class="about-list">
+          <li>· 平面人像外拍、棚拍寫真與個人形象紀錄</li>
+          <li>· 舞台演出攝影、活動現場紀實與婚禮紀錄</li>
+          <li>· 台灣百岳多日縱走、溪谷探勘與戶外攀岩紀錄</li>
+        </ul>
+      </div>
+
+      <div class="about-section">
+        <h2>合作邀約與聯繫</h2>
+        <div class="contact-links">
+          <a href="mailto:your.email@gmail.com" class="contact-btn">Email 聯繫</a>
+          <a href="https://www.instagram.com/" target="_blank" class="contact-btn">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 CHIYU. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
