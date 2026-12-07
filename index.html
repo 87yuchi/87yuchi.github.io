@@ -14,8 +14,7 @@
       --text-main: #2c2b29;      /* 主標題與內文：暖炭黑 */
       --text-muted: #78756e;     /* 副標題：暖灰 */
       --border-line: #e5e2d9;    /* 雜誌感 1px 淺暖灰細線 */
-      --accent-green: #3a5a40;   /* 強調色 1：森林綠 */
-      --accent-brown: #8c6239;   /* 強調色 2：焦糖棕 */
+      --accent-green: #3a5a40;   /* 全站統一強調色：森林綠 */
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -191,7 +190,7 @@
     .portal-body h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 8px; letter-spacing: 1px; }
     .portal-body p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px; }
 
-    /* 雙主題專屬 CTA 按鈕：戶外用森林綠、攝影用焦糖棕 */
+    /* 統一森林綠 CTA 按鈕 */
     .portal-btn-green {
       display: inline-block;
       padding: 9px 28px;
@@ -203,19 +202,7 @@
       letter-spacing: 0.5px;
       transition: opacity 0.2s;
     }
-    .portal-btn-brown {
-      display: inline-block;
-      padding: 9px 28px;
-      background-color: var(--accent-brown);
-      color: #ffffff;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      transition: opacity 0.2s;
-    }
-    .portal-card:hover .portal-btn-green,
-    .portal-card:hover .portal-btn-brown { opacity: 0.88; }
+    .portal-card:hover .portal-btn-green { opacity: 0.88; }
 
     footer {
       text-align: center;
@@ -283,6 +270,10 @@
               </div>
             </div>
           </div>
+        </li>
+
+        <li class="nav-item">
+          <a href="about.html" class="nav-link">關於我</a>
         </li>
       </ul>
     </div>
