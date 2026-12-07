@@ -4,25 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CHIYU | 戶外與攝影紀錄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-color: #faf9f6;
-      --text-main: #222222;
-      --text-muted: #767676;
-      --accent: #273226;
+      --bg-page: #f7f6f2;        /* 大背景色：暖米白／亞麻白 */
+      --bg-card: #ffffff;        /* 卡片與導覽列底色：純白浮起層次 */
+      --text-main: #2c2b29;      /* 主標題與內文：暖炭黑 */
+      --text-muted: #78756e;     /* 副標題：暖灰 */
+      --border-line: #e5e2d9;    /* 雜誌感 1px 淺暖灰細線 */
+      --accent-green: #3a5a40;   /* 強調色 1：森林綠 */
+      --accent-brown: #8c6239;   /* 強調色 2：焦糖棕 */
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
-      background-color: var(--bg-color);
+      font-family: "Plus Jakarta Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* 1. 頂部導覽列 (仿照圖 2、圖 3 風格) */
+    /* 頂部導覽列 */
     header {
-      background: #ffffff;
-      border-bottom: 1px solid #eaeaea;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-line);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -43,18 +50,8 @@
       text-decoration: none;
       color: var(--text-main);
     }
-    .nav-menu {
-      display: flex;
-      list-style: none;
-      gap: 40px;
-      height: 100%;
-    }
-    .nav-item {
-      height: 100%;
-      display: flex;
-      align-items: center;
-    }
-    /* 主選單文字與底線動畫 (圖 2) */
+    .nav-menu { display: flex; list-style: none; gap: 40px; height: 100%; }
+    .nav-item { height: 100%; display: flex; align-items: center; }
     .nav-link {
       position: relative;
       height: 100%;
@@ -63,7 +60,7 @@
       gap: 6px;
       text-decoration: none;
       color: var(--text-main);
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       font-weight: 500;
       letter-spacing: 0.5px;
     }
@@ -74,112 +71,86 @@
       left: 0;
       width: 100%;
       height: 2px;
-      background-color: var(--text-main);
+      background-color: var(--accent-green);
       transform: scaleX(0);
       transition: transform 0.25s ease;
     }
-    .nav-item:hover .nav-link::after {
-      transform: scaleX(1);
-    }
-    /* + 與 − 號切換 */
+    .nav-item:hover .nav-link::after { transform: scaleX(1); }
     .toggle-icon {
+      font-style: normal;
       font-weight: 400;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       width: 14px;
       text-align: center;
     }
     .toggle-icon::before { content: "+"; }
     .nav-item:hover .toggle-icon::before { content: "−"; }
 
-    /* 2. 全寬度圖文大型下拉面板 (Mega Menu - 圖 3) */
+    /* 全寬度大型下拉面板 (1:1 正方形縮圖) */
     .mega-menu {
       position: absolute;
-      top: 80px; /* 緊貼導覽列底部 */
+      top: 80px;
       left: 0;
       width: 100%;
-      background-color: #ffffff;
-      border-bottom: 1px solid #eaeaea;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-line);
+      box-shadow: 0 16px 36px rgba(44, 43, 41, 0.05);
       padding: 40px 0 48px;
       opacity: 0;
       visibility: hidden;
       transform: translateY(-6px);
       transition: all 0.25s ease;
     }
-    .nav-item:hover .mega-menu {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
+    .nav-item:hover .mega-menu { opacity: 1; visibility: visible; transform: translateY(0); }
     .mega-inner {
       max-width: 1240px;
       margin: 0 auto;
       padding: 0 32px;
       display: grid;
-      grid-template-columns: 240px 1fr; /* 左側總覽連結，右側圖文卡片區 */
+      grid-template-columns: 240px 1fr;
       gap: 40px;
       align-items: end;
     }
-    /* 左側 TOP 總覽連結 */
     .mega-top-link {
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 600;
       color: var(--text-main);
       text-decoration: none;
-      padding-bottom: 12px;
-      transition: opacity 0.2s;
+      padding-bottom: 8px;
+      transition: color 0.2s;
     }
-    .mega-top-link:hover { opacity: 0.65; }
+    .mega-top-link:hover { color: var(--accent-green); }
     .mega-top-link span { transition: transform 0.2s; }
     .mega-top-link:hover span { transform: translateX(4px); }
 
-    /* 右側圖文卡片網格 */
     .mega-cards {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      grid-template-columns: repeat(3, minmax(160px, 210px));
+      gap: 28px;
     }
-    .mega-card {
-      text-decoration: none;
-      color: var(--text-main);
-      display: block;
-    }
+    .mega-card { text-decoration: none; color: var(--text-main); display: block; }
     .mega-thumb {
       width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 6px;
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
       overflow: hidden;
       margin-bottom: 12px;
-      background: #f0f0f0;
+      background: var(--bg-page);
+      border: 1px solid var(--border-line);
     }
-    .mega-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-    .mega-card:hover .mega-thumb img {
-      transform: scale(1.05);
-    }
-    .mega-card-title {
-      font-size: 0.98rem;
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-    .mega-card-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      letter-spacing: 0.3px;
-    }
+    .mega-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .mega-card:hover .mega-thumb img { transform: scale(1.04); }
+    .mega-card-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; }
+    .mega-card-sub { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.3px; }
 
-    /* 首頁主視覺區 (Hero) */
+    /* 首頁主視覺區 */
     .hero {
-      height: 72vh;
+      height: 70vh;
       min-height: 460px;
-      background: linear-gradient(rgba(0,0,0,0.32), rgba(0,0,0,0.38)),
+      background: linear-gradient(rgba(44,43,41,0.28), rgba(44,43,41,0.36)),
                   url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
       display: flex;
       flex-direction: column;
@@ -189,44 +160,71 @@
       color: #ffffff;
       padding: 0 24px;
     }
-    .hero h1 { font-size: 2.4rem; font-weight: 500; letter-spacing: 3px; margin-bottom: 14px; }
-    .hero p { font-size: 1.05rem; letter-spacing: 1.5px; opacity: 0.92; max-width: 600px; }
+    .hero h1 { font-size: 2.3rem; font-weight: 600; letter-spacing: 3px; margin-bottom: 14px; }
+    .hero p { font-size: 1rem; letter-spacing: 1.5px; opacity: 0.94; max-width: 600px; }
 
-    /* 雙主軸入口卡片區 */
+    /* 雙主軸入口卡片區：純白卡片浮於 #F7F6F2 之上 */
     .dual-section {
-      max-width: 1040px;
-      margin: 72px auto;
-      padding: 0 24px;
+      max-width: 1080px;
+      margin: 80px auto;
+      padding: 0 32px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 40px;
     }
     .portal-card {
-      background: #ffffff;
-      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-radius: 6px;
       overflow: hidden;
       text-decoration: none;
       color: var(--text-main);
-      box-shadow: 0 6px 24px rgba(0,0,0,0.05);
-      transition: transform 0.3s ease;
+      box-shadow: 0 4px 20px rgba(44, 43, 41, 0.03);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-    .portal-card:hover { transform: translateY(-6px); }
-    .portal-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-    .portal-body { padding: 28px; text-align: center; }
-    .portal-body h2 { font-size: 1.35rem; margin-bottom: 8px; letter-spacing: 1px; }
-    .portal-body p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px; }
-    .portal-btn {
-      display: inline-block;
-      padding: 8px 24px;
-      border: 1px solid var(--accent);
-      border-radius: 999px;
-      font-size: 0.88rem;
-      color: var(--accent);
-      transition: all 0.2s;
+    .portal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(44, 43, 41, 0.07);
     }
-    .portal-card:hover .portal-btn { background: var(--accent); color: #ffffff; }
+    .portal-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .portal-body { padding: 32px 28px; text-align: center; }
+    .portal-body h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 8px; letter-spacing: 1px; }
+    .portal-body p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px; }
 
-    footer { text-align: center; padding: 40px 24px; border-top: 1px solid #eceae4; color: var(--text-muted); font-size: 0.85rem; }
+    /* 雙主題專屬 CTA 按鈕：戶外用森林綠、攝影用焦糖棕 */
+    .portal-btn-green {
+      display: inline-block;
+      padding: 9px 28px;
+      background-color: var(--accent-green);
+      color: #ffffff;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: opacity 0.2s;
+    }
+    .portal-btn-brown {
+      display: inline-block;
+      padding: 9px 28px;
+      background-color: var(--accent-brown);
+      color: #ffffff;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: opacity 0.2s;
+    }
+    .portal-card:hover .portal-btn-green,
+    .portal-card:hover .portal-btn-brown { opacity: 0.88; }
+
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid var(--border-line);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+    }
   </style>
 </head>
 <body>
@@ -235,7 +233,6 @@
     <div class="nav-container">
       <a href="index.html" class="brand">CHIYU</a>
       <ul class="nav-menu">
-        <!-- 選單 1：戶外日記 -->
         <li class="nav-item">
           <a href="hiking.html" class="nav-link">戶外日記 <i class="toggle-icon"></i></a>
           <div class="mega-menu">
@@ -243,23 +240,17 @@
               <a href="hiking.html" class="mega-top-link">戶外日記 TOP <span>→</span></a>
               <div class="mega-cards">
                 <a href="hiking.html?cat=hiking" class="mega-card">
-                  <div class="mega-thumb">
-                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="登山">
-                  </div>
+                  <div class="mega-thumb"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="登山"></div>
                   <div class="mega-card-title">登山⛰️</div>
                   <div class="mega-card-sub">Mountaineering & Hiking</div>
                 </a>
                 <a href="hiking.html?cat=river-tracing" class="mega-card">
-                  <div class="mega-thumb">
-                    <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=600&q=80" alt="溯溪">
-                  </div>
+                  <div class="mega-thumb"><img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=600&q=80" alt="溯溪"></div>
                   <div class="mega-card-title">溯溪🏞️</div>
                   <div class="mega-card-sub">River Tracing</div>
                 </a>
                 <a href="hiking.html?cat=climbing" class="mega-card">
-                  <div class="mega-thumb">
-                    <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=600&q=80" alt="攀岩">
-                  </div>
+                  <div class="mega-thumb"><img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=600&q=80" alt="攀岩"></div>
                   <div class="mega-card-title">攀岩🧗</div>
                   <div class="mega-card-sub">Rock Climbing</div>
                 </a>
@@ -268,7 +259,6 @@
           </div>
         </li>
 
-        <!-- 選單 2：攝影作品 -->
         <li class="nav-item">
           <a href="photography.html" class="nav-link">攝影作品 <i class="toggle-icon"></i></a>
           <div class="mega-menu">
@@ -276,23 +266,17 @@
               <a href="photography.html" class="mega-top-link">攝影作品 TOP <span>→</span></a>
               <div class="mega-cards">
                 <a href="photography.html?cat=portrait" class="mega-card">
-                  <div class="mega-thumb">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="個人寫真">
-                  </div>
+                  <div class="mega-thumb"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="個人寫真"></div>
                   <div class="mega-card-title">個人寫真</div>
                   <div class="mega-card-sub">Portrait Photography</div>
                 </a>
                 <a href="photography.html?cat=event" class="mega-card">
-                  <div class="mega-thumb">
-                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="活動紀錄">
-                  </div>
+                  <div class="mega-thumb"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="活動紀錄"></div>
                   <div class="mega-card-title">活動紀錄</div>
                   <div class="mega-card-sub">Event Documentary</div>
                 </a>
                 <a href="photography.html?cat=stage" class="mega-card">
-                  <div class="mega-thumb">
-                    <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=600&q=80" alt="舞台攝影">
-                  </div>
+                  <div class="mega-thumb"><img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=600&q=80" alt="舞台攝影"></div>
                   <div class="mega-card-title">舞台攝影</div>
                   <div class="mega-card-sub">Stage & Performance</div>
                 </a>
@@ -315,7 +299,7 @@
       <div class="portal-body">
         <h2>01 / 戶外日記</h2>
         <p>登山縱走、溯溪探勘、攀岩訓練與山林風景紀錄。</p>
-        <span class="portal-btn">進入戶外日記 →</span>
+        <span class="portal-btn-green">進入戶外日記 →</span>
       </div>
     </a>
 
@@ -324,7 +308,7 @@
       <div class="portal-body">
         <h2>02 / 攝影作品</h2>
         <p>平面人像外拍、活動現場紀實與舞台演出光影。</p>
-        <span class="portal-btn">瀏覽攝影作品 →</span>
+        <span class="portal-btn-brown">瀏覽攝影作品 →</span>
       </div>
     </a>
   </main>
