@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>攝影作品 | 個人與活動紀錄</title>
+  <style>
+    :root {
+      --bg-color: #faf9f6;
+      --card-bg: #ffffff;
+      --text-main: #2c2c2c;
+      --text-muted: #7a7a7a;
+      --pill-active: #273226; /* 參考截圖的深墨綠膠囊色 */
+      --dropdown-bg: #cbbdb9; /* 參考截圖的莫蘭迪藕粉色下拉選單 */
+      --accent: #8c7a6b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* 1. 頂部導覽列與下拉選單 (參考第二張截圖) */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #eceae4;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+      height: 100%;
+    }
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      padding: 8px 0;
+    }
+    /* 下拉選單區塊 */
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background-color: var(--dropdown-bg);
+      min-width: 180px;
+      padding: 16px 0;
+      list-style: none;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .nav-item:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+    .dropdown-menu li a {
+      display: block;
+      padding: 10px 20px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      letter-spacing: 1px;
+      transition: background 0.2s;
+    }
+    .dropdown-menu li a:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* 2. 頁面標題與膠囊篩選器 (參考第一張截圖) */
+    .page-header {
+      max-width: 1140px;
+      margin: 48px auto 32px;
+      padding: 0 24px;
+    }
+    .page-header h1 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .filter-btn {
+      padding: 10px 26px;
+      border-radius: 999px; /* 膠囊圓角 */
+      border: 1px solid #dcdad3;
+      background-color: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--pill-active);
+      color: var(--text-main);
+    }
+    .filter-btn.active {
+      background-color: var(--pill-active);
+      border-color: var(--pill-active);
+      color: #ffffff;
+    }
+
+    /* 3. 作品卡片網格 */
+    .grid-container {
+      max-width: 1140px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 36px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      transition: transform 0.3s ease;
+    }
+    .card.hide { display: none; } /* 篩選隱藏用 */
+    .card:hover { transform: translateY(-4px); }
+    .card-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .card:hover .card-img-wrap img { transform: scale(1.04); }
+    .card-body { padding: 22px; }
+    .card-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .card-link {
+      font-size: 0.88rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid #eceae4;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列：區分登山與攝影兩大主軸 -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand">YOUR NAME</a>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="about.html" class="nav-link">關於我</a></li>
+        <li class="nav-item">
+          <a href="hiking.html" class="nav-link">登山紀錄 ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="hiking.html?cat=baiyue">百岳多日縱走</a></li>
+            <li><a href="hiking.html?cat=dayhike">單日郊山路線</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="photography.html" class="nav-link">攝影作品 ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="photography.html?cat=portrait">個人寫真</a></li>
+            <li><a href="photography.html?cat=event">活動紀錄</a></li>
+            <li><a href="photography.html?cat=stage">舞台攝影</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="contact.html" class="nav-link">預約聯繫</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- 標題與膠囊篩選按鈕 -->
+  <section class="page-header">
+    <h1>攝影作品集</h1>
+    <div class="filter-group">
+      <button class="filter-btn active" data-filter="all">全部</button>
+      <button class="filter-btn" data-filter="portrait">個人寫真</button>
+      <button class="filter-btn" data-filter="event">活動紀錄</button>
+      <button class="filter-btn" data-filter="stage">舞台攝影</button>
+    </div>
+  </section>
+
+  <!-- 作品卡片區：透過 data-category 對應上方按鈕 -->
+  <main class="grid-container">
+    <article class="card" data-category="portrait">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="個人寫真" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-meta">2026.11.12 · 個人寫真</div>
+        <h2 class="card-title">林安泰古厝｜復古人像外拍</h2>
+        <p class="card-desc">午後斜陽穿過紅磚長廊，捕捉最自然的神韻與光影層次。</p>
+        <a href="post-01.html" class="card-link">觀看作品 →</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="event">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" alt="活動紀錄" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-meta">2026.10.05 · 活動紀錄</div>
+        <h2 class="card-title">品牌年度發表會｜現場紀實</h2>
+        <p class="card-desc">完整記錄講者神情、賓客互動與現場空間氛圍。</p>
+        <a href="post-02.html" class="card-link">觀看作品 →</a>
+      </div>
+    </article>
+
+    <article class="card" data-category="stage">
+      <div class="card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=80" alt="舞台攝影" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-meta">2026.08.19 · 舞台攝影</div>
+        <h2 class="card-title">秋季現代舞展演｜劇場光影</h2>
+        <p class="card-desc">在低光源與高反差舞台燈光下，凍結舞者最具張力的瞬間。</p>
+        <a href="post-03.html" class="card-link">觀看作品 →</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2026 Your Name. All Rights Reserved.</p>
+  </footer>
+
+  <!-- 篩選互動邏輯（同時支援網址參數直接跳轉指定分類） -->
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    function filterCards(category) {
+      buttons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === category);
+      });
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hide');
+        } else {
+          card.classList.add('hide');
+        }
+      });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => filterCards(btn.dataset.filter));
+    });
+
+    // 若從頂部下拉選單帶著 ?cat=portrait 點進來，自動切換到該分類
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialCat = urlParams.get('cat');
+    if (initialCat) filterCards(initialCat);
+  </script>
+
+</body>
+</html>
