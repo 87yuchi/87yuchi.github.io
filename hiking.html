@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>登山紀錄 | 周昱圻</title>
+  <title>戶外日記 | CHIYU</title>
   <style>
     :root {
       --bg-color: #faf9f6;
@@ -15,17 +15,52 @@
       --accent: #8c7a6b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; }
-    header { background: #ffffff; border-bottom: 1px solid #eceae4; position: sticky; top: 0; z-index: 100; }
-    .nav-container { max-width: 1140px; margin: 0 auto; padding: 0 24px; height: 76px; display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-size: 1.25rem; font-weight: 600; letter-spacing: 2px; text-decoration: none; color: var(--text-main); }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #eceae4;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
     .nav-menu { display: flex; list-style: none; gap: 32px; height: 100%; }
     .nav-item { position: relative; display: flex; align-items: center; }
     .nav-link { text-decoration: none; color: var(--text-main); font-size: 0.95rem; letter-spacing: 1px; }
     .dropdown-menu {
-      position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px);
-      background-color: var(--dropdown-bg); min-width: 180px; padding: 14px 0; list-style: none; text-align: center;
-      opacity: 0; visibility: hidden; transition: all 0.25s ease; box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background-color: var(--dropdown-bg);
+      min-width: 180px;
+      padding: 14px 0;
+      list-style: none;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
     }
     .nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
     .dropdown-menu li a { display: block; padding: 10px 20px; color: #fff; text-decoration: none; font-size: 0.92rem; }
@@ -34,11 +69,37 @@
     .page-header { max-width: 1140px; margin: 48px auto 32px; padding: 0 24px; }
     .page-header h1 { font-size: 1.8rem; font-weight: 500; margin-bottom: 24px; }
     .filter-group { display: flex; flex-wrap: wrap; gap: 14px; }
-    .filter-btn { padding: 10px 26px; border-radius: 999px; border: 1px solid #dcdad3; background-color: #ffffff; color: var(--text-muted); font-size: 0.92rem; cursor: pointer; transition: all 0.25s ease; }
-    .filter-btn.active { background-color: var(--pill-active); border-color: var(--pill-active); color: #ffffff; }
+    .filter-btn {
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: 1px solid #dcdad3;
+      background-color: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .filter-btn.active {
+      background-color: var(--pill-active);
+      border-color: var(--pill-active);
+      color: #ffffff;
+    }
 
-    .grid-container { max-width: 1140px; margin: 0 auto 80px; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 36px; }
-    .card { background: var(--card-bg); border-radius: 6px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.04); transition: transform 0.3s ease; }
+    .grid-container {
+      max-width: 1140px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 36px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      transition: transform 0.3s ease;
+    }
     .card.hide { display: none; }
     .card:hover { transform: translateY(-4px); }
     .card-img-wrap { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
@@ -59,10 +120,10 @@
       <a href="index.html" class="brand">CHIYU</a>
       <ul class="nav-menu">
         <li class="nav-item">
-          <a href="hiking.html" class="nav-link">登山紀錄 ▾</a>
+          <a href="hiking.html" class="nav-link">戶外日記 ▾</a>
           <ul class="dropdown-menu">
             <li><a href="hiking.html?cat=hiking">登山⛰️</a></li>
-            <li><a href="hiking.html?cat=river tracing">溯溪🏞️</a></li>
+            <li><a href="hiking.html?cat=river-tracing">溯溪🏞️</a></li>
             <li><a href="hiking.html?cat=climbing">攀岩🧗</a></li>
           </ul>
         </li>
@@ -79,55 +140,58 @@
   </header>
 
   <section class="page-header">
-    <h1>登山紀錄</h1>
+    <h1>戶外日記</h1>
     <div class="filter-group">
       <button class="filter-btn active" data-filter="all">全部</button>
       <button class="filter-btn" data-filter="hiking">登山⛰️</button>
-      <button class="filter-btn" data-filter="river tracing">溯溪🏞️</button>
+      <button class="filter-btn" data-filter="river-tracing">溯溪🏞️</button>
       <button class="filter-btn" data-filter="climbing">攀岩🧗</button>
     </div>
   </section>
 
   <main class="grid-container">
-    <article class="card" data-category="baiyue">
+    <!-- 範例 1：登山 (data-category="hiking") -->
+    <article class="card" data-category="hiking">
       <div class="card-img-wrap">
         <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="雪山主東峰" loading="lazy">
       </div>
       <div class="card-body">
-        <div class="card-meta">2024.11.29 - 12.01 · 登山⛰️</div>
-        <h2 class="card-title">雪山主東｜黑森林與圈谷晨光</h2>
+        <div class="card-meta">2024.11.30 · 登山⛰️</div>
+        <h2 class="card-title">雪山主東峰｜黑森林與圈谷晨光</h2>
         <p class="card-desc">三天兩夜重裝行程，記錄七卡山莊到三六九稜線的壯闊雲海。</p>
         <a href="hiking-posts/xueshan.html" class="card-link">閱讀路線紀錄 →</a>
       </div>
     </article>
 
-    <article class="card" data-category="baiyue">
+    <!-- 範例 2：溯溪 (data-category="river-tracing") -->
+    <article class="card" data-category="river-tracing">
       <div class="card-img-wrap">
-        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80" alt="大霸尖山" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80" alt="溪谷探勘" loading="lazy">
       </div>
       <div class="card-body">
-        <div class="card-meta">2025.05.10 · 百岳多日縱走</div>
-        <h2 class="card-title">大霸群峰｜九九山莊與世紀奇峰</h2>
-        <p class="card-desc">漫步大鹿林道東線，近距離仰望大霸尖山的岩壁肌理。</p>
+        <div class="card-meta">2025.06.15 · 溯溪🏞️</div>
+        <h2 class="card-title">北台灣秘境溪谷｜深潭與瀑布橫渡</h2>
+        <p class="card-desc">沿著清澈溪流上溯，記錄瀑頂垂降與峽谷光影變化。</p>
         <a href="#" class="card-link">閱讀路線紀錄 →</a>
       </div>
     </article>
 
-    <article class="card" data-category="dayhike">
+    <!-- 範例 3：攀岩 (data-category="climbing") -->
+    <article class="card" data-category="climbing">
       <div class="card-img-wrap">
-        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="郊山步道" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=800&q=80" alt="戶外攀岩" loading="lazy">
       </div>
       <div class="card-body">
-        <div class="card-meta">2026.04.12 · 單日郊山路線</div>
-        <h2 class="card-title">陽明山東西大縱走｜芒草與霧氣</h2>
-        <p class="card-desc">一日輕裝訓練，穿越七星山與大屯群峰的迷霧稜線。</p>
+        <div class="card-meta">2026.04.12 · 攀岩🧗</div>
+        <h2 class="card-title">東北角龍洞｜海風與岩壁先鋒訓練</h2>
+        <p class="card-desc">面海岩場實戰紀錄，路線判讀、確保節奏與岩壁肌理。</p>
         <a href="#" class="card-link">閱讀路線紀錄 →</a>
       </div>
     </article>
   </main>
 
   <footer>
-    <p>© 2026 Yu-Chi Zhou. All Rights Reserved.</p>
+    <p>© 2026 CHIYU. All Rights Reserved.</p>
   </footer>
 
   <script>
