@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>周昱圻 | 登山與攝影紀錄</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding-top: 100px; background: #faf9f6;">
+  <h1>Hello！這是我的第一個 GitHub 網站</h1>
+  <p>未來這裡會放我的登山與攝影作品集。</p>
+</body>
+</html>
