@@ -155,22 +155,35 @@
     .mega-card-sub { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.3px; }
 
     /* 首頁主視覺區（已移除多餘的 https://） */
-    .hero {
-      height: 70vh;
-      min-height: 460px;
-      background: linear-gradient(rgba(44,43,41,0.28), rgba(44,43,41,0.36)),
-                  url('image/site/me/YCC02818.jpg') center/cover no-repeat;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      color: #ffffff;
-      padding: 0 24px;
+    /* 首頁主視覺區：純淨無字大圖 + 下方標題區 */
+    .hero-wrap {
+      max-width: 1240px;
+      margin: 32px auto 0;
+      padding: 0 32px;
     }
-    .hero h1 { font-size: 2.3rem; font-weight: 600; letter-spacing: 3px; margin-bottom: 14px; }
-    .hero p { font-size: 1rem; letter-spacing: 1.5px; opacity: 0.94; max-width: 600px; }
-
+    .hero-img-box {
+      width: 100%;
+      height: 68vh;
+      min-height: 420px;
+      border-radius: 6px;
+      background: url('image/site/me/YCC02818.jpg') center/cover no-repeat;
+    }
+    .hero-caption {
+      text-align: center;
+      padding: 48px 16px 12px;
+    }
+    .hero-caption h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+    .hero-caption p {
+      font-size: 0.96rem;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+    }
     /* 雙主軸入口卡片區：純白卡片浮於 #F7F6F2 之上 */
     .dual-section {
       max-width: 1080px;
