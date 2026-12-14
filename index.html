@@ -154,40 +154,39 @@
     .mega-card-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; }
     .mega-card-sub { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.3px; }
 
-    /* 首頁主視覺區：純淨無字大圖 + 下方標題區 */
-    .hero-wrap {
-      max-width: 1240px;
-      margin: 32px auto 0;
-      padding: 0 32px;
-    }
-    .hero-img-box {
-      width: 100%;
-      height: 68vh;
-      min-height: 420px;
-      border-radius: 6px;
-      background: url('image/site/me/YCC02818.jpg') center/cover no-repeat;
-    }
-    .hero-caption {
+    /* 首頁主視覺區：恢復全寬滿版與中央置中排版 */
+    .hero {
+      height: 70vh;
+      min-height: 460px;
+      background: linear-gradient(rgba(44, 43, 41, 0.32), rgba(44, 43, 41, 0.42)),
+                  url('image/site/me/YCC02333.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
-      padding: 48px 16px 12px;
+      color: #ffffff;
+      padding: 0 24px;
     }
-    .hero-caption h1 {
-      font-size: 1.9rem;
+    .hero h1 {
+      font-size: 2.3rem;
       font-weight: 600;
       letter-spacing: 3px;
-      color: var(--text-main);
-      margin-bottom: 10px;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
     }
-    .hero-caption p {
-      font-size: 0.96rem;
+    .hero p {
+      font-size: 1rem;
       letter-spacing: 1.5px;
-      color: var(--text-muted);
+      opacity: 0.94;
+      max-width: 600px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
     }
 
     /* 雙主軸入口卡片區：純白卡片浮於 #F7F6F2 之上 */
     .dual-section {
       max-width: 1080px;
-      margin: 64px auto 80px;
+      margin: 80px auto;
       padding: 0 32px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -301,12 +300,9 @@
     </div>
   </header>
 
-  <section class="hero-wrap">
-    <div class="hero-img-box"></div>
-    <div class="hero-caption">
-      <h1>山林與光影的紀錄者</h1>
-      <p>這裡收錄了我的戶外日記，與攝影作品集。</p>
-    </div>
+  <section class="hero">
+    <h1>山林與光影的紀錄者</h1>
+    <p>這裡收錄了我的戶外日記，與攝影作品集。</p>
   </section>
 
   <main class="dual-section">
