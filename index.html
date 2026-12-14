@@ -25,6 +25,15 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* 禁止圖片拖曳與手機長按選取 */
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
     /* 頂部導覽列 */
     header {
       background: var(--bg-card);
@@ -145,12 +154,12 @@
     .mega-card-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; }
     .mega-card-sub { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.3px; }
 
-    /* 首頁主視覺區 */
+    /* 首頁主視覺區（已移除多餘的 https://） */
     .hero {
       height: 70vh;
       min-height: 460px;
       background: linear-gradient(rgba(44,43,41,0.28), rgba(44,43,41,0.36)),
-                  url('https://image/site/me/YCC02818.jpg') center/cover no-repeat;
+                  url('image/site/me/YCC02818.jpg') center/cover no-repeat;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -281,7 +290,7 @@
 
   <section class="hero">
     <h1>山林與光影的紀錄者</h1>
-    <p>用鏡頭保留住每個金色記憶球。</p>
+    <p>這裡收錄了我的戶外日記，與攝影作品集。</p>
   </section>
 
   <main class="dual-section">
@@ -307,6 +316,16 @@
   <footer>
     <p>© 2026 CHIYU. All Rights Reserved.</p>
   </footer>
+
+  <script>
+    // 禁止圖片右鍵與拖曳儲存
+    document.addEventListener('contextmenu', e => {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+    document.addEventListener('dragstart', e => {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+  </script>
 
 </body>
 </html>
