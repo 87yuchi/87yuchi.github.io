@@ -154,7 +154,6 @@
     .mega-card-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; }
     .mega-card-sub { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.3px; }
 
-    /* 首頁主視覺區（已移除多餘的 https://） */
     /* 首頁主視覺區：純淨無字大圖 + 下方標題區 */
     .hero-wrap {
       max-width: 1240px;
@@ -184,10 +183,11 @@
       letter-spacing: 1.5px;
       color: var(--text-muted);
     }
+
     /* 雙主軸入口卡片區：純白卡片浮於 #F7F6F2 之上 */
     .dual-section {
       max-width: 1080px;
-      margin: 80px auto;
+      margin: 64px auto 80px;
       padding: 0 32px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -301,9 +301,12 @@
     </div>
   </header>
 
-  <section class="hero">
-    <h1>山林與光影的紀錄者</h1>
-    <p>這裡收錄了我的戶外日記，與攝影作品集。</p>
+  <section class="hero-wrap">
+    <div class="hero-img-box"></div>
+    <div class="hero-caption">
+      <h1>山林與光影的紀錄者</h1>
+      <p>這裡收錄了我的戶外日記，與攝影作品集。</p>
+    </div>
   </section>
 
   <main class="dual-section">
