@@ -154,3 +154,111 @@
 
   <header>
     <div class="nav-container">
+      <a href="../index.html" class="brand">CHIYU</a>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="../hiking.html" class="nav-link">戶外日記</a></li>
+        <li class="nav-item"><a href="../photography.html" class="nav-link">攝影作品</a></li>
+        <li class="nav-item"><a href="../about.html" class="nav-link">關於我</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="work-header">
+    <h1 class="work-title">個人寫真｜棚拍</h1>
+    <div class="work-meta">PORTRAIT PHOTOGRAPHY · 2026.11.04</div>
+  </section>
+
+  <!-- 2026.11.04 棚拍全系列 20 張作品（單欄一直排） -->
+  <main class="work-gallery">
+    <img src="../image/photo/20261104-studio/YCC01582.jpg" alt="棚拍作品 01">
+    <img src="../image/photo/20261104-studio/YCC01588.jpg" alt="棚拍作品 02" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01694.jpg" alt="棚拍作品 03" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01695.jpg" alt="棚拍作品 04" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01719.jpg" alt="棚拍作品 05" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01720.jpg" alt="棚拍作品 06" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01723.jpg" alt="棚拍作品 07" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01729.jpg" alt="棚拍作品 08" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01735.jpg" alt="棚拍作品 09" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01737.jpg" alt="棚拍作品 10" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01740.jpg" alt="棚拍作品 11" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01750.jpg" alt="棚拍作品 12" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01755.jpg" alt="棚拍作品 13" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01761.jpg" alt="棚拍作品 14" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01774.jpg" alt="棚拍作品 15" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01780.jpg" alt="棚拍作品 16" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01781.jpg" alt="棚拍作品 17" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01784.jpg" alt="棚拍作品 18" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01787.jpg" alt="棚拍作品 19" loading="lazy">
+    <img src="../image/photo/20261104-studio/YCC01804.jpg" alt="棚拍作品 20" loading="lazy">
+  </main>
+
+  <nav class="work-nav">
+    <a href="../photography.html">
+      <span>PREV / BACK</span>
+      ← 返回攝影作品集
+    </a>
+  </nav>
+
+  <footer>
+    <p>© 2026 CHIYU. All Rights Reserved.</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-btn lightbox-prev" id="lb-prev" aria-label="上一張">&#10094;</button>
+    <img src="" alt="放大檢視" id="lightbox-img">
+    <button class="lightbox-btn lightbox-next" id="lb-next" aria-label="下一張">&#10095;</button>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const prevBtn = document.getElementById('lb-prev');
+    const nextBtn = document.getElementById('lb-next');
+    const galleryImgs = Array.from(document.querySelectorAll('.work-gallery img'));
+    let currentIndex = 0;
+
+    function showImage(index) {
+      currentIndex = (index + galleryImgs.length) % galleryImgs.length;
+      lightboxImg.src = galleryImgs[currentIndex].src;
+    }
+
+    galleryImgs.forEach((img, index) => {
+      img.addEventListener('click', () => {
+        showImage(index);
+        lightbox.classList.add('open');
+      });
+    });
+
+    // 點擊左右箭頭切換（阻止冒泡避免觸發關閉）
+    prevBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      showImage(currentIndex - 1);
+    });
+    nextBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      showImage(currentIndex + 1);
+    });
+
+    // 點擊圖片本身不關閉，點背景黑框才關閉
+    lightboxImg.addEventListener('click', e => e.stopPropagation());
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    // 鍵盤左右鍵切換、Esc 關閉
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+      if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+
+    // 禁止圖片右鍵與拖曳儲存
+    document.addEventListener('contextmenu', e => {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+    document.addEventListener('dragstart', e => {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+  </script>
+
+</body>
+</html>
