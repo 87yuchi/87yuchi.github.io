@@ -25,6 +25,15 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* 禁止圖片拖曳與手機長按選取 */
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
     header {
       background: var(--bg-card);
       border-bottom: 1px solid var(--border-line);
@@ -72,23 +81,47 @@
       cursor: zoom-in;
     }
 
+    /* Lightbox 放大檢視 */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(20, 20, 20, 0.92);
+      background: rgba(15, 15, 15, 0.94);
       display: none;
       justify-content: center;
       align-items: center;
       z-index: 999;
-      padding: 24px;
+      padding: 24px 64px;
       cursor: zoom-out;
     }
     .lightbox.open { display: flex; }
     .lightbox img {
-      max-width: 92vw;
+      max-width: 90vw;
       max-height: 90vh;
       object-fit: contain;
+      cursor: default;
     }
+
+    /* 極簡左右切換按鈕 */
+    .lightbox-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 2.2rem;
+      font-weight: 300;
+      padding: 20px;
+      cursor: pointer;
+      transition: color 0.2s, transform 0.2s;
+      user-select: none;
+    }
+    .lightbox-btn:hover {
+      color: #ffffff;
+      transform: translateY(-50%) scale(1.1);
+    }
+    .lightbox-prev { left: 16px; }
+    .lightbox-next { right: 16px; }
 
     .work-nav {
       max-width: 760px;
@@ -137,8 +170,8 @@
 
   <!-- 20261104-studio-2 全系列 15 張作品（單欄一直排） -->
   <main class="work-gallery">
-    <img src="../image/photo/20261104-studio-2 壓縮/YCC01848.jpg" alt="棚拍作品 15" loading="lazy">
-    <img src="../image/photo/20261104-studio-2 壓縮/YCC01609.jpg" alt="棚拍作品 01">
+    <img src="../image/photo/20261104-studio-2 壓縮/YCC01848.jpg" alt="棚拍作品 15">
+    <img src="../image/photo/20261104-studio-2 壓縮/YCC01609.jpg" alt="棚拍作品 01" loading="lazy">
     <img src="../image/photo/20261104-studio-2 壓縮/YCC01611.jpg" alt="棚拍作品 02" loading="lazy">
     <img src="../image/photo/20261104-studio-2 壓縮/YCC01614.jpg" alt="棚拍作品 03" loading="lazy">
     <img src="../image/photo/20261104-studio-2 壓縮/YCC01617.jpg" alt="棚拍作品 04" loading="lazy">
@@ -152,7 +185,6 @@
     <img src="../image/photo/20261104-studio-2 壓縮/YCC01826.jpg" alt="棚拍作品 12" loading="lazy">
     <img src="../image/photo/20261104-studio-2 壓縮/YCC01831.jpg" alt="棚拍作品 13" loading="lazy">
     <img src="../image/photo/20261104-studio-2 壓縮/YCC01832.jpg" alt="棚拍作品 14" loading="lazy">
-    
   </main>
 
   <nav class="work-nav">
@@ -171,19 +203,60 @@
   </footer>
 
   <div class="lightbox" id="lightbox">
+    <button class="lightbox-btn lightbox-prev" id="lb-prev" aria-label="上一張">&#10094;</button>
     <img src="" alt="放大檢視" id="lightbox-img">
+    <button class="lightbox-btn lightbox-next" id="lb-next" aria-label="下一張">&#10095;</button>
   </div>
 
   <script>
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
-    document.querySelectorAll('.work-gallery img').forEach(img => {
+    const prevBtn = document.getElementById('lb-prev');
+    const nextBtn = document.getElementById('lb-next');
+    const galleryImgs = Array.from(document.querySelectorAll('.work-gallery img'));
+    let currentIndex = 0;
+
+    function showImage(index) {
+      currentIndex = (index + galleryImgs.length) % galleryImgs.length;
+      lightboxImg.src = galleryImgs[currentIndex].src;
+    }
+
+    galleryImgs.forEach((img, index) => {
       img.addEventListener('click', () => {
-        lightboxImg.src = img.src;
+        showImage(index);
         lightbox.classList.add('open');
       });
     });
+
+    // 點擊左右箭頭切換（阻止冒泡避免觸發關閉）
+    prevBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      showImage(currentIndex - 1);
+    });
+    nextBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      showImage(currentIndex + 1);
+    });
+
+    // 點擊圖片本身不關閉，點背景黑框才關閉
+    lightboxImg.addEventListener('click', e => e.stopPropagation());
     lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    // 鍵盤左右鍵切換、Esc 關閉
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+      if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+
+    // 禁止圖片右鍵與拖曳儲存
+    document.addEventListener('contextmenu', e => {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+    document.addEventListener('dragstart', e => {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
   </script>
 
 </body>
