@@ -25,6 +25,15 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* 禁止圖片拖曳與手機長按選取 */
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
     header {
       background: var(--bg-card);
       border-bottom: 1px solid var(--border-line);
@@ -72,23 +81,47 @@
       cursor: zoom-in;
     }
 
+    /* Lightbox 放大檢視 */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(20, 20, 20, 0.92);
+      background: rgba(15, 15, 15, 0.94);
       display: none;
       justify-content: center;
       align-items: center;
       z-index: 999;
-      padding: 24px;
+      padding: 24px 64px;
       cursor: zoom-out;
     }
     .lightbox.open { display: flex; }
     .lightbox img {
-      max-width: 92vw;
+      max-width: 90vw;
       max-height: 90vh;
       object-fit: contain;
+      cursor: default;
     }
+
+    /* 極簡左右切換按鈕 */
+    .lightbox-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 2.2rem;
+      font-weight: 300;
+      padding: 20px;
+      cursor: pointer;
+      transition: color 0.2s, transform 0.2s;
+      user-select: none;
+    }
+    .lightbox-btn:hover {
+      color: #ffffff;
+      transform: translateY(-50%) scale(1.1);
+    }
+    .lightbox-prev { left: 16px; }
+    .lightbox-next { right: 16px; }
 
     .work-nav {
       max-width: 760px;
@@ -121,71 +154,3 @@
 
   <header>
     <div class="nav-container">
-      <a href="../index.html" class="brand">CHIYU</a>
-      <ul class="nav-menu">
-        <li class="nav-item"><a href="../hiking.html" class="nav-link">戶外日記</a></li>
-        <li class="nav-item"><a href="../photography.html" class="nav-link">攝影作品</a></li>
-        <li class="nav-item"><a href="../about.html" class="nav-link">關於我</a></li>
-      </ul>
-    </div>
-  </header>
-
-  <section class="work-header">
-    <h1 class="work-title">個人寫真｜棚拍</h1>
-    <div class="work-meta">PORTRAIT PHOTOGRAPHY · 2026.11.04</div>
-  </section>
-
-  <!-- 2026.11.04 棚拍全系列 20 張作品（單欄一直排） -->
-  <main class="work-gallery">
-    <img src="../image/photo/20261104-studio/YCC01582.jpg" alt="棚拍作品 01">
-    <img src="../image/photo/20261104-studio/YCC01588.jpg" alt="棚拍作品 02" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01694.jpg" alt="棚拍作品 03" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01695.jpg" alt="棚拍作品 04" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01719.jpg" alt="棚拍作品 05" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01720.jpg" alt="棚拍作品 06" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01723.jpg" alt="棚拍作品 07" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01729.jpg" alt="棚拍作品 08" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01735.jpg" alt="棚拍作品 09" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01737.jpg" alt="棚拍作品 10" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01740.jpg" alt="棚拍作品 11" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01750.jpg" alt="棚拍作品 12" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01755.jpg" alt="棚拍作品 13" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01761.jpg" alt="棚拍作品 14" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01774.jpg" alt="棚拍作品 15" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01780.jpg" alt="棚拍作品 16" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01781.jpg" alt="棚拍作品 17" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01784.jpg" alt="棚拍作品 18" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01787.jpg" alt="棚拍作品 19" loading="lazy">
-    <img src="../image/photo/20261104-studio/YCC01804.jpg" alt="棚拍作品 20" loading="lazy">
-  </main>
-
-  <nav class="work-nav">
-    <a href="../photography.html">
-      <span>PREV / BACK</span>
-      ← 返回攝影作品集
-    </a>
-
-  </nav>
-
-  <footer>
-    <p>© 2026 CHIYU. All Rights Reserved.</p>
-  </footer>
-
-  <div class="lightbox" id="lightbox">
-    <img src="" alt="放大檢視" id="lightbox-img">
-  </div>
-
-  <script>
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    document.querySelectorAll('.work-gallery img').forEach(img => {
-      img.addEventListener('click', () => {
-        lightboxImg.src = img.src;
-        lightbox.classList.add('open');
-      });
-    });
-    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
-  </script>
-
-</body>
-</html>
