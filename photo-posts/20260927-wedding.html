@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026.09.27 婚攝｜台北遠東 | CHIYU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f7f6f2;
+      --bg-card: #ffffff;
+      --text-main: #2c2b29;
+      --text-muted: #78756e;
+      --border-line: #e5e2d9;
+      --accent-green: #3a5a40;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 禁止圖片拖曳與手機長按選取 */
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-line);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container { max-width: 1240px; margin: 0 auto; padding: 0 32px; height: 80px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 1.35rem; font-weight: 700; letter-spacing: 2.5px; text-decoration: none; color: var(--text-main); }
+    .nav-menu { display: flex; list-style: none; gap: 40px; height: 100%; }
+    .nav-item { height: 100%; display: flex; align-items: center; }
+    .nav-link { text-decoration: none; color: var(--text-main); font-size: 0.95rem; font-weight: 500; }
+
+    .work-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 64px auto 48px;
+      padding: 0 24px;
+    }
+    .work-title {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+    .work-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* 單欄一直排作品牆 */
+    .work-gallery {
+      max-width: 760px;
+      margin: 0 auto 88px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .work-gallery img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    /* Lightbox 放大檢視 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 15, 0.94);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 24px 64px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      cursor: default;
+    }
+
+    /* 極簡左右切換按鈕 */
+    .lightbox-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 2.2rem;
+      font-weight: 300;
+      padding: 20px;
+      cursor: pointer;
+      transition: color 0.2s, transform 0.2s;
+      user-select: none;
+    }
+    .lightbox-btn:hover {
+      color: #ffffff;
+      transform: translateY(-50%) scale(1.1);
+    }
+    .lightbox-prev { left: 16px; }
+    .lightbox-next { right: 16px; }
+
+    .work-nav {
+      max-width: 760px;
+      margin: 0 auto 80px;
+      padding: 32px 24px 0;
+      border-top: 1px solid var(--border-line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .work-nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .work-nav a:hover { color: var(--accent-green); }
+    .work-nav span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    footer { text-align: center; padding: 40px 24px; border-top: 1px solid var(--border-line); color: var(--text-muted); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="../index.html" class="brand">CHIYU</a>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="../hiking.html" class="nav-link">戶外日記</a></li>
+        <li class="nav-item"><a href="../photography.html" class="nav-link">攝影作品</a></li>
+        <li class="nav-item"><a href="../about.html" class="nav-link">關於我</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="work-header">
+    <h1 class="work-title">2026.09.27 婚攝｜台北遠東</h1>
+    <div class="work-meta">WEDDING PHOTOGRAPHY · 2026.09.27</div>
+  </section>
+
+  <!-- 20260927-wedding 全系列 25 張作品（單欄一直排） -->
+  <main class="work-gallery">
+    <img src="../image/photo/20260927-wedding/YCC08201.jpg" alt="2026.09.27 婚攝 01">
+    <img src="../image/photo/20260927-wedding/YCC08210.jpg" alt="2026.09.27 婚攝 02" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC08306.jpg" alt="2026.09.27 婚攝 03" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC08376.jpg" alt="2026.09.27 婚攝 04" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC08509.jpg" alt="2026.09.27 婚攝 05" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC08677.jpg" alt="2026.09.27 婚攝 06" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC08783.jpg" alt="2026.09.27 婚攝 07" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC08794.jpg" alt="2026.09.27 婚攝 08" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC08796.jpg" alt="2026.09.27 婚攝 09" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC08801.jpg" alt="2026.09.27 婚攝 10" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC08820.jpg" alt="2026.09.27 婚攝 11" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC08878.jpg" alt="2026.09.27 婚攝 12" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC08966.jpg" alt="2026.09.27 婚攝 13" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC08994.jpg" alt="2026.09.27 婚攝 14" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC08995.jpg" alt="2026.09.27 婚攝 15" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC09021.jpg" alt="2026.09.27 婚攝 16" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC09049.jpg" alt="2026.09.27 婚攝 17" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC09050.jpg" alt="2026.09.27 婚攝 18" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC09148.jpg" alt="2026.09.27 婚攝 19" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC09157.jpg" alt="2026.09.27 婚攝 20" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC09243.jpg" alt="2026.09.27 婚攝 21" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC09256.jpg" alt="2026.09.27 婚攝 22" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC09276.jpg" alt="2026.09.27 婚攝 23" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC09334.jpg" alt="2026.09.27 婚攝 24" loading="lazy">
+    <img src="../image/photo/20260927-wedding/YCC09405.jpg" alt="2026.09.27 婚攝 25" loading="lazy">
+  </main>
+
+  <nav class="work-nav">
+    <a href="../photography.html?cat=wedding">
+      <span>PREV / BACK</span>
+      ← 返回婚攝作品列表
+    </a>
+    <a href="../photography.html" style="text-align: right;">
+      <span>ALL WORKS</span>
+      瀏覽全部攝影作品 →
+    </a>
+  </nav>
+
+  <footer>
+    <p>© 2026 CHIYU. All Rights Reserved.</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-btn lightbox-prev" id="lb-prev" aria-label="上一張">&#10094;</button>
+    <img src="" alt="放大檢視" id="lightbox-img">
+    <button class="lightbox-btn lightbox-next" id="lb-next" aria-label="下一張">&#10095;</button>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const prevBtn = document.getElementById('lb-prev');
+    const nextBtn = document.getElementById('lb-next');
+    const galleryImgs = Array.from(document.querySelectorAll('.work-gallery img'));
+    let currentIndex = 0;
+
+    function showImage(index) {
+      currentIndex = (index + galleryImgs.length) % galleryImgs.length;
+      lightboxImg.src = galleryImgs[currentIndex].currentSrc || galleryImgs[currentIndex].src;
+    }
+
+    galleryImgs.forEach((img, index) => {
+      img.addEventListener('click', () => {
+        showImage(index);
+        lightbox.classList.add('open');
+      });
+    });
+
+    prevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showImage(currentIndex - 1);
+    });
+    nextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showImage(currentIndex + 1);
+    });
+
+    lightboxImg.addEventListener('click', (e) => e.stopPropagation());
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
+      if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+
+    // 禁止圖片右鍵與拖曳儲存
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+    document.addEventListener('dragstart', (e) => {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+  </script>
+
+</body>
+</html>
