@@ -81,23 +81,47 @@
       cursor: zoom-in;
     }
 
+    /* Lightbox 放大檢視 */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(20, 20, 20, 0.92);
+      background: rgba(15, 15, 15, 0.94);
       display: none;
       justify-content: center;
       align-items: center;
       z-index: 999;
-      padding: 24px;
+      padding: 24px 64px;
       cursor: zoom-out;
     }
     .lightbox.open { display: flex; }
     .lightbox img {
-      max-width: 92vw;
+      max-width: 90vw;
       max-height: 90vh;
       object-fit: contain;
+      cursor: default;
     }
+
+    /* 極簡左右切換按鈕 */
+    .lightbox-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 2.2rem;
+      font-weight: 300;
+      padding: 20px;
+      cursor: pointer;
+      transition: color 0.2s, transform 0.2s;
+      user-select: none;
+    }
+    .lightbox-btn:hover {
+      color: #ffffff;
+      transform: translateY(-50%) scale(1.1);
+    }
+    .lightbox-prev { left: 16px; }
+    .lightbox-next { right: 16px; }
 
     .work-nav {
       max-width: 760px;
@@ -177,28 +201,4 @@
   </footer>
 
   <div class="lightbox" id="lightbox">
-    <img src="" alt="放大檢視" id="lightbox-img">
-  </div>
-
-  <script>
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    document.querySelectorAll('.work-gallery img').forEach(img => {
-      img.addEventListener('click', () => {
-        lightboxImg.src = img.src;
-        lightbox.classList.add('open');
-      });
-    });
-    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
-
-    // 禁止圖片右鍵與拖曳儲存
-    document.addEventListener('contextmenu', e => {
-      if (e.target.tagName === 'IMG') e.preventDefault();
-    });
-    document.addEventListener('dragstart', e => {
-      if (e.target.tagName === 'IMG') e.preventDefault();
-    });
-  </script>
-
-</body>
-</html>
+    <button class="lightbox-btn lightbox-prev" id="lb-prev" aria-label="上一張">&#10094;</button>
